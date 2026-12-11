@@ -4,7 +4,7 @@ const photo = Object.values(photos)[0];
 
 export function SnowGlobe({ className = "" }: { className?: string }) {
   if (photo) {
-    return <img src={photo} alt="Снежный шар с Театром Пушкина" className={`h-auto w-full object-contain [mask-image:radial-gradient(ellipse_closest-side_at_50%_50%,black_90%,transparent_100%)] ${className}`} fetchPriority="high" />;
+    return <img src={photo} alt="Снежный шар с Театром Пушкина" className={`h-auto w-full object-contain ${className}`} fetchPriority="high" />;
   }
   return (
     <svg viewBox="0 0 400 460" role="img" aria-label="Снежный шар с Театром Пушкина" className={`h-auto w-full ${className}`}>

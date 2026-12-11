@@ -15,7 +15,7 @@ export function FairyTale() {
         <div>
           <span className="inline-flex rounded-full bg-burgundy px-3 py-1 text-xs font-semibold text-burgundy-foreground">Новогодняя музыкальная сказка · Филиал</span>
           <h2 className="mt-4 font-display text-4xl font-semibold leading-tight text-accent sm:text-5xl">Большое приключение одного маленького письма</h2>
-          <p className="mt-3 font-display text-2xl italic">«Письмо для Деда Мороза»</p>
+          <p className="mt-3 font-display text-2xl">«Письмо для Деда Мороза»</p>
           <p className="mt-4 leading-relaxed text-foreground/85">Маша, Петя, Катя и Саша ждут Новый год, но ёлки у них нет. Они пишут Деду Морозу и просят Снеговика отнести письмо в сказочный лес. Дойдёт ли он — узнаете вместе с детьми.</p>
           <p className="mt-3 leading-relaxed text-foreground/85">Сказка в камерном зале Филиала: до сцены несколько шагов, а в зале меньше ста зрителей.</p>
           <ul className="mt-5 space-y-1 text-sm text-foreground/75">

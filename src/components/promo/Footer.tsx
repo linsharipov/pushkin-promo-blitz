@@ -29,7 +29,7 @@ export function Footer() {
     <footer className="bg-footer text-footer-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-12">
         <div className="md:col-span-4">
-          <Logo className="text-xl" />
+          <Logo invert className="text-xl" />
           <div className="mt-6 flex items-center gap-3">
             <SocialIcon href="#" label="ВКонтакте">
               <span className="text-xs font-bold">VK</span>

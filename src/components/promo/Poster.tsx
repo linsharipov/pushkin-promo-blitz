@@ -14,7 +14,7 @@ export function Poster({ info, className = "", priority = false }: { info: ShowI
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
           <span className="h-px w-12 bg-accent/70" aria-hidden />
-          <span className="font-display text-3xl font-semibold italic leading-tight text-accent sm:text-4xl">{info.title}</span>
+          <span className="font-display text-3xl font-semibold leading-tight text-accent sm:text-4xl">{info.title}</span>
           <span className="h-px w-12 bg-accent/70" aria-hidden />
         </div>
       )}

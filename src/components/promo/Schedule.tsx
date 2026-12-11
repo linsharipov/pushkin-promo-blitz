@@ -21,7 +21,7 @@ export function Schedule() {
   const restIndex = days.findIndex(([d]) => d > REST_DAY);
 
   const rest = (
-    <p key="rest" className="py-6 text-center font-display text-xl italic text-foreground/60">1 января театр отдыхает вместе с вами</p>
+    <p key="rest" className="py-6 text-center font-display text-xl text-foreground/60">1 января театр отдыхает вместе с вами</p>
   );
 
   return (
@@ -59,7 +59,7 @@ export function Schedule() {
                           <span className="rounded-full bg-burgundy px-2.5 py-0.5 text-xs font-semibold text-burgundy-foreground">{info.badge}</span>
                         </div>
                         <h4 className="mt-2 font-display text-3xl font-semibold leading-tight">{p.title}</h4>
-                        <p className="mt-1 italic text-accent/90">{info.invite}</p>
+                        <p className="mt-1 text-accent/90">{info.invite}</p>
                         <p className="mt-2 text-sm leading-relaxed text-foreground/75">{info.description}</p>
                         <a href={p.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex self-start rounded-full bg-gold px-6 py-3 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5">
                           Купить билеты

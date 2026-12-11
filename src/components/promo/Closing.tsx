@@ -4,7 +4,7 @@ export function Memories() {
   return (
     <section className="border-t border-border bg-night">
       <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
-        <h2 className="font-display text-4xl font-semibold italic text-accent sm:text-6xl">«Помнишь, как мы ходили в театр?»</h2>
+        <h2 className="font-display text-4xl font-semibold text-accent sm:text-6xl">«Помнишь, как мы ходили в театр?»</h2>
         <p className="mt-6 text-lg leading-relaxed text-foreground/85">Детский восторг, смех рядом, разговор после спектакля. Из таких вечеров и складываются самые тёплые воспоминания о праздниках. Позовите тех, с кем давно хотели провести время.</p>
         <a href="#schedule" className="mt-8 inline-flex rounded-full bg-gold px-7 py-3.5 font-semibold text-primary-foreground shadow-glow">Выбрать день</a>
       </div>
