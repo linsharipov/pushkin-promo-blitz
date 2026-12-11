@@ -1,71 +1,61 @@
 import { describe, expect, it } from "vitest";
-import { shows, upcomingShows } from "./shows";
+import { performances, quizResult, resultTitles, upcoming, upcomingOf, type Company, type Mood } from "./shows";
 
-describe("Black Friday shows", () => {
+const B = "https://tickets-external.mos.ru/widget/wv2/ticket-selection";
+const main = (e: number, p: number) => `${B}?eventId=${e}&performanceId=${p}&agentId=museum110_notmos&system_name=pushkin`;
+const branch = (p: number) => `${B}?eventId=159067&performanceId=${p}&agentId=museum110_notmos`;
+
+describe("holiday programme", () => {
+  it("has 20 performances", () => expect(performances).toHaveLength(20));
+
   it.each([
-    ["2026-11-28", "Тартюф", "tickets.mos.ru", "71607", "57299089", "museum110_reserv"],
-    ["2026-11-29", "Три Ивана", "tickets.mos.ru", "71670", "57298798", "museum110_reserv"],
-    ["2026-11-29", "Слуга двух господ", "tickets.mos.ru", "68708", "57299420", "museum110_reserv"],
-    ["2026-12-01", "Завтра была война", "tickets-external.mos.ru", "68700", "59543075", "museum110_notmos"],
-    ["2026-12-02", "Идиот", "tickets-external.mos.ru", "116238", "59543779", "museum110_notmos"],
-    ["2026-12-03", "Влюблённый Шекспир", "tickets-external.mos.ru", "68640", "59543969", "museum110_notmos"],
-    ["2026-12-12", "Три Ивана", "tickets-external.mos.ru", "71670", "59551212", "museum110_notmos"],
-    ["2026-12-19", "Идиот", "tickets-external.mos.ru", "116238", "59549609", "museum110_notmos"],
-    ["2026-12-24", "Красавец мужчина", "tickets-external.mos.ru", "71673", "59555964", "museum110_notmos"],
-    ["2026-12-27", "Три Ивана", "tickets-external.mos.ru", "71670", "59551543", "museum110_notmos"],
-  ])("links %s %s to its specific ticket selection", (date, title, host, event, performance, agent) => {
-    const show = shows.find((s) => s.start.startsWith(date) && s.title === title);
-    expect(show?.href).toBe(`https://${host}/widget/wv2/ticket-selection?eventId=${event}&performanceId=${performance}&agentId=${agent}&system_name=pushkin`);
+    ["2026-12-31T18:00", "Основная сцена", "Семейка Краузе", main(68690, 59617574)],
+    ["2027-01-02T19:00", "Основная сцена", "Семейка Краузе", main(68690, 60719058)],
+    ["2027-01-03T12:00", "Основная сцена", "Аленький цветочек", main(90922, 60719040)],
+    ["2027-01-03T19:00", "Основная сцена", "Мышеловка", main(68652, 60823571)],
+    ["2027-01-04T12:00", "Основная сцена", "Три Ивана", main(71670, 60719049)],
+    ["2027-01-04T19:00", "Основная сцена", "Слуга двух господ", main(68708, 60824001)],
+    ["2027-01-05T11:00", "Филиал", "Письмо для Деда Мороза", branch(63005127)],
+    ["2027-01-05T14:00", "Филиал", "Письмо для Деда Мороза", branch(63328831)],
+    ["2027-01-05T19:00", "Основная сцена", "Влюблённый Шекспир", main(68640, 60824043)],
+    ["2027-01-06T11:00", "Филиал", "Письмо для Деда Мороза", branch(63328834)],
+    ["2027-01-06T14:00", "Филиал", "Письмо для Деда Мороза", branch(63328837)],
+    ["2027-01-06T19:00", "Основная сцена", "Женитьба Фигаро", main(71672, 60835785)],
+    ["2027-01-07T11:00", "Филиал", "Письмо для Деда Мороза", branch(63328842)],
+    ["2027-01-07T14:00", "Филиал", "Письмо для Деда Мороза", branch(63328845)],
+    ["2027-01-07T19:00", "Основная сцена", "Женитьба Фигаро", main(71672, 60835871)],
+    ["2027-01-08T19:00", "Основная сцена", "Красавец мужчина", main(71673, 60836761)],
+    ["2027-01-09T12:00", "Основная сцена", "Три Ивана", main(71670, 60719054)],
+    ["2027-01-09T19:00", "Основная сцена", "Инспектор пришёл", main(73630, 60720167)],
+    ["2027-01-10T12:00", "Основная сцена", "Аленький цветочек", main(90922, 60719043)],
+    ["2027-01-10T19:00", "Основная сцена", "Тартюф", main(71607, 60837812)],
+  ])("%s %s %s has its own ticket link", (start, stage, title, href) => {
+    const p = performances.find((x) => x.start === `${start}:00+03:00` && x.title === title);
+    expect(p).toEqual({ start: `${start}:00+03:00`, stage, title, href });
   });
-  it("has 10 Nov–Dec performances at 30% with ПУШКА30 and 12 January at 40% with ПУШКА40", () => {
-    expect(shows).toHaveLength(30);
-    const jan = shows.filter((s) => s.start.startsWith("2027-01"));
-    expect(jan).toHaveLength(12);
-    expect(jan.every((s) => s.discount === 40 && s.promoCode === "ПУШКА40")).toBe(true);
-    expect(shows.filter((s) => !s.start.startsWith("2027")).every((s) => s.discount === 30 && s.promoCode === "ПУШКА30")).toBe(true);
+
+  it("drops a performance once its Moscow start time passes", () => {
+    const nye = (now: string) => upcomingOf("Семейка Краузе", Date.parse(now)).length;
+    expect(nye("2026-12-31T14:59:00Z")).toBe(2);
+    expect(nye("2026-12-31T15:00:00Z")).toBe(1);
+    expect(nye("2027-01-02T16:00:00Z")).toBe(0);
   });
-  it("shows January cards only from 25 Nov 00:00 MSK", () => {
-    const jan = (now: number) => upcomingShows(shows, now).filter((s) => s.start.startsWith("2027-01")).length;
-    expect(jan(Date.parse("2026-11-24T20:59:00Z"))).toBe(0);
-    expect(jan(Date.parse("2026-11-24T21:00:00Z"))).toBe(12);
+
+  const ALL_MOODS: Mood[] = ["laugh", "love", "mystery", "miracle"];
+  it("with children always gives the fairy tale", () => {
+    for (const m of ALL_MOODS) expect(quizResult("kids", m).titles).toEqual(["Письмо для Деда Мороза", "Аленький цветочек", "Три Ивана"]);
   });
-  it.each([
-    ["2027-01-09T12:00", "Три Ивана", 60719054], ["2027-01-10T12:00", "Аленький цветочек", 60719043],
-    ["2027-01-10T19:00", "Тартюф", 60837812], ["2027-01-14T19:00", "Сделка", 61570842],
-    ["2027-01-15T19:00", "Идиот", 61544312], ["2027-01-16T19:00", "Завтра была война", 61544424],
-    ["2027-01-21T19:00", "Заповедник", 61547284], ["2027-01-26T19:00", "Космос", 61568104],
-    ["2027-01-29T19:00", "Завтра была война", 61568113], ["2027-01-30T12:00", "Три Ивана", 61568133],
-    ["2027-01-30T19:00", "Идиот", 61568118], ["2027-01-31T19:00", "Слуга двух господ", 61568126],
-  ])("January %s %s links to performance %s", (start, title, perf) => {
-    const show = shows.find((s) => s.start.startsWith(start) && s.title === title);
-    expect(show?.href).toContain(`performanceId=${perf}&agentId=museum110_notmos`);
-  });
-  it.each(["2026-11-29", "2026-12-12", "2026-12-27"])("starts Три Ивана at 12:00 MSK and hides it at that time on %s", (date) => {
-    const show = shows.find((s) => s.title === "Три Ивана" && s.start.startsWith(date));
-    expect(show?.start).toBe(`${date}T12:00:00+03:00`);
-    const before = upcomingShows(shows, Date.parse(`${date}T08:59:00Z`));
-    const after = upcomingShows(shows, Date.parse(`${date}T09:00:00Z`));
-    expect(before.some((s) => s === show)).toBe(true);
-    expect(after.some((s) => s === show)).toBe(false);
-  });
-  it("hides Тартюф at 19:00 MSK on 28 Nov", () => {
-    expect(upcomingShows(shows, Date.parse("2026-11-28T16:00:00Z")).some((s) => s.title === "Тартюф" && s.start.startsWith("2026-11-28"))).toBe(false);
-  });
-  it("has 8 February performances at 50% with ПУШКА50, shown from 27 Nov 00:00 MSK", () => {
-    const feb = shows.filter((s) => s.start.startsWith("2027-02"));
-    expect(feb).toHaveLength(8);
-    expect(feb.every((s) => s.discount === 50 && s.promoCode === "ПУШКА50")).toBe(true);
-    const n = (now: number) => upcomingShows(shows, now).filter((s) => s.start.startsWith("2027-02")).length;
-    expect(n(Date.parse("2026-11-26T20:59:00Z"))).toBe(0);
-    expect(n(Date.parse("2026-11-26T21:00:00Z"))).toBe(8);
-  });
-  it.each([
-    ["2027-02-02T19:00", "Эта прекрасная жизнь", 62565634], ["2027-02-03T19:00", "Ложные признания", 62579938],
-    ["2027-02-06T12:00", "Три Ивана", 62582369], ["2027-02-18T19:00", "Сделка", 62583482],
-    ["2027-02-25T19:00", "Заповедник", 62584698], ["2027-02-27T12:00", "Три Ивана", 62582371],
-    ["2027-02-27T19:00", "Инспектор пришёл", 62584703], ["2027-02-28T19:00", "Тартюф", 62584706],
-  ])("February %s %s links to performance %s", (start, title, perf) => {
-    const show = shows.find((s) => s.start.startsWith(start) && s.title === title);
-    expect(show?.href).toContain(`performanceId=${perf}&agentId=museum110_notmos`);
+  it.each<[Company, Mood, string[]]>([
+    ["couple", "miracle", ["Письмо для Деда Мороза", "Аленький цветочек", "Три Ивана"]],
+    ["couple", "love", ["Влюблённый Шекспир", "Женитьба Фигаро"]],
+    ["friends", "laugh", ["Семейка Краузе", "Слуга двух господ", "Красавец мужчина", "Тартюф"]],
+    ["family", "mystery", ["Мышеловка", "Инспектор пришёл"]],
+  ])("%s + %s gives %j", (c, m, titles) => expect(quizResult(c, m).titles).toEqual(titles));
+
+  it("falls back to the remaining programme when all matching shows have passed", () => {
+    const now = Date.parse("2027-01-09T17:00:00Z"); // after Инспектор пришёл 9 Jan 19:00
+    const r = resultTitles(quizResult("couple", "mystery"), now);
+    expect(r.fallback).toBe(true);
+    expect(r.titles).toEqual([...new Set(upcoming(now).map((p) => p.title))]);
   });
 });

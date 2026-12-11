@@ -1,43 +1,50 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/promo/Header";
 import { Hero } from "@/components/promo/Hero";
-import { HowItWorks } from "@/components/promo/HowItWorks";
-import { ShowsGrid } from "@/components/promo/ShowsGrid";
-import { Faq } from "@/components/promo/Faq";
+import { Quiz } from "@/components/promo/Quiz";
+import { FairyTale } from "@/components/promo/FairyTale";
+import { Krause } from "@/components/promo/Krause";
+import { Schedule } from "@/components/promo/Schedule";
+import { Memories, Practical, FinalCta, MobileBar } from "@/components/promo/Closing";
 import { Footer } from "@/components/promo/Footer";
+
+const TITLE = "Праздники с хорошим сюжетом — Новый год и каникулы в Театре Пушкина";
+const DESCRIPTION = "31 декабря — 10 января в Театре Пушкина: комедии, детективы и сказки для всей семьи. Расписание, билеты и тест «Какой спектакль — ваш?».";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Чёрная пятница в Театре Пушкина — скидки до 50% по промокодам ПУШКА30, ПУШКА40 и ПУШКА50" },
-      {
-        name: "description",
-        content:
-          "Чёрная пятница в Театре имени Пушкина: скидка 30% на спектакли ноября–декабря по промокоду ПУШКА30 40% на спектакли января по промокоду ПУШКА40 и 50% на спектакли февраля по промокоду ПУШКА50.",
-      },
-      { property: "og:title", content: "Чёрная пятница в Театре Пушкина — до −50%" },
-      {
-        property: "og:description",
-        content: "ПУШКА30 — −30% на ноябрь и декабрь, ПУШКА40 — −40% на январь, ПУШКА50 — −50% на февраль в Театре имени Пушкина.",
-      },
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://www.promo-teatrpushkin.ru/" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
     ],
+    links: [{ rel: "canonical", href: "https://www.promo-teatrpushkin.ru/" }],
   }),
-  component: PromoLanding,
+  component: HolidayLanding,
 });
 
-function PromoLanding() {
+function HolidayLanding() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-background pb-20 text-foreground md:pb-0">
       <Header />
       <main>
         <Hero />
-        <ShowsGrid />
-        <HowItWorks />
-        <Faq />
+        <Quiz />
+        <FairyTale />
+        <Krause />
+        <Schedule />
+        <Memories />
+        <Practical />
+        <FinalCta />
       </main>
       <Footer />
+      <MobileBar />
     </div>
   );
 }

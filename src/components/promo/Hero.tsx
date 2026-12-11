@@ -1,130 +1,45 @@
-import { useState } from "react";
-import { toast } from "sonner";
-import { Copy, Check, ArrowDown } from "lucide-react";
-import stage from "@/assets/black_friday_stage_50.png";
-import stageWide from "@/assets/black_friday_stage_50_wide.png";
+import { SnowGlobe } from "./SnowGlobe";
+import { KRAUSE, upcomingOf } from "./shows";
+import { useNow } from "./useNow";
 
-export const PROMO_CODE = "ПУШКА30";
-export const PROMO_CODE_JAN = "ПУШКА40";
-export const PROMO_CODE_FEB = "ПУШКА50";
+export const startQuiz = () => window.dispatchEvent(new Event("quiz:start"));
 
 export function Hero() {
-  const [copied, setCopied] = useState<string | null>(null);
-
-  const handleCopy = async (code: string) => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopied(code);
-      toast.success("Промокод скопирован");
-      setTimeout(() => setCopied(null), 2000);
-    } catch {
-      toast.error("Не удалось скопировать");
-    }
-  };
-
+  const now = useNow();
+  const showBadge = upcomingOf(KRAUSE, now).length > 0;
   return (
-    <section id="top" className="relative isolate overflow-hidden bg-background">
-      {/* blurred ambient fill so the portrait visual spreads across wide screens */}
-      <img
-        src={stageWide}
-        alt=""
-        aria-hidden="true"
-        className="absolute inset-0 -z-20 h-full w-full scale-110 object-cover opacity-50 blur-2xl"
-      />
-      <div className="relative mx-auto -z-10 max-w-3xl md:hidden">
-        <img
-          src={stage}
-          alt="Чёрная пятница в Театре имени Пушкина — скидки до 50%"
-          width={1024}
-          height={1536}
-          className="block aspect-[2/3] max-h-[100vh] w-full object-cover object-[center_35%]"
-        />
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-background/80 via-background/20 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-background/80 via-background/20 to-transparent" />
-      </div>
-      <div className="relative -z-10 hidden md:block">
-        <img
-          src={stageWide}
-          alt="Чёрная пятница в Театре имени Пушкина — скидки до 50%"
-          width={1570}
-          height={1002}
-          className="block h-[88vh] min-h-[560px] w-full object-cover object-[center_40%]"
-        />
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/6 bg-gradient-to-r from-background/80 to-transparent" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/6 bg-gradient-to-l from-background/80 to-transparent" />
-      </div>
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-background to-transparent" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[35%] bg-gradient-to-t from-background via-background/70 to-transparent" />
-
-      <h1 className="sr-only">Чёрная пятница в Театре имени Пушкина — скидки до 50% по промокодам {PROMO_CODE}, {PROMO_CODE_JAN} и {PROMO_CODE_FEB}</h1>
-
-      <div className="relative -mt-24 px-4 pb-12 md:-mt-28 sm:pb-16">
-        <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <p className=" max-w-xl text-base text-foreground/85 sm:text-lg">
-            Скидка <span className="font-bold text-accent">30%</span> на&nbsp;спектакли ноября и&nbsp;декабря
-            по&nbsp;промокоду <span className="font-bold text-foreground">{PROMO_CODE}</span>, скидка{" "}
-            <span className="font-bold text-accent">40%</span> на&nbsp;спектакли января по&nbsp;промокоду{" "}
-            <span className="font-bold text-foreground">{PROMO_CODE_JAN}</span>, скидка{" "}
-            <span className="font-bold text-accent">50%</span> на&nbsp;спектакли февраля по&nbsp;промокоду{" "}
-            <span className="font-bold text-foreground">{PROMO_CODE_FEB}</span>.
+    <section id="top" className="relative isolate overflow-hidden bg-night">
+      <div className="snowfall pointer-events-none absolute inset-0 -z-10 opacity-70" aria-hidden />
+      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 pb-14 pt-8 sm:px-6 md:grid-cols-[1.1fr_1fr] md:gap-12 md:py-20">
+        <div className="order-2 text-center md:order-1 md:text-left">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent sm:text-sm">
+            Новый год и каникулы в Театре Пушкина · 31 декабря — 10 января
           </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <a
-              href="#shows"
-              className="inline-flex items-center gap-2 bg-gold px-6 py-3.5 text-sm font-bold uppercase tracking-widest text-accent-foreground shadow-glow transition-transform hover:-translate-y-0.5 sm:text-base"
-            >
-              Купить билеты со скидкой
-              <ArrowDown className="h-4 w-4" />
+          <h1 className="mt-4 font-display text-5xl font-semibold leading-[0.95] text-accent sm:text-7xl">
+            Праздники с хорошим сюжетом
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-foreground/85 sm:text-lg md:mx-0">
+            Смеяться вместе. Пригласить на свидание. Увидеть сказку глазами ребёнка. Выберите спектакль, который станет вашей праздничной историей.
+          </p>
+          <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-center md:justify-start">
+            <a href="#schedule" className="inline-flex rounded-full bg-gold px-7 py-3.5 font-semibold text-primary-foreground shadow-glow transition-transform hover:-translate-y-0.5">
+              Расписание и билеты
             </a>
-            <button
-              type="button"
-              onClick={() => handleCopy(PROMO_CODE)}
-              className="relative inline-flex items-center gap-3 border-2 border-dashed border-accent bg-velvet px-5 py-3 text-left transition-transform hover:-translate-y-0.5"
-              aria-label={`Скопировать промокод ${PROMO_CODE}`}
-            >
-              <div className="text-[10px] font-bold uppercase tracking-widest text-foreground/70">
-                Промокод
-              </div>
-              <div className="font-display text-xl font-bold tracking-wider text-accent sm:text-2xl">
-                {PROMO_CODE}
-              </div>
-              <div className="flex h-7 w-7 items-center justify-center bg-accent text-accent-foreground">
-                {copied === PROMO_CODE ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              </div>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleCopy(PROMO_CODE_JAN)}
-              className="relative inline-flex items-center gap-3 border-2 border-dashed border-accent bg-velvet px-5 py-3 text-left transition-transform hover:-translate-y-0.5"
-              aria-label={`Скопировать промокод ${PROMO_CODE_JAN}`}
-            >
-              <div className="text-[10px] font-bold uppercase tracking-widest text-foreground/70">
-                Промокод
-              </div>
-              <div className="font-display text-xl font-bold tracking-wider text-accent sm:text-2xl">
-                {PROMO_CODE_JAN}
-              </div>
-              <div className="flex h-7 w-7 items-center justify-center bg-accent text-accent-foreground">
-                {copied === PROMO_CODE_JAN ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              </div>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleCopy(PROMO_CODE_FEB)}
-              className="relative inline-flex items-center gap-3 border-2 border-dashed border-accent bg-velvet px-5 py-3 text-left transition-transform hover:-translate-y-0.5"
-              aria-label={`Скопировать промокод ${PROMO_CODE_FEB}`}
-            >
-              <div className="text-[10px] font-bold uppercase tracking-widest text-foreground/70">
-                Промокод
-              </div>
-              <div className="font-display text-xl font-bold tracking-wider text-accent sm:text-2xl">
-                {PROMO_CODE_FEB}
-              </div>
-              <div className="flex h-7 w-7 items-center justify-center bg-accent text-accent-foreground">
-                {copied === PROMO_CODE_FEB ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              </div>
-            </button>
+            <div className="flex flex-col items-center">
+              <a href="#quiz" onClick={startQuiz} className="inline-flex rounded-full border border-accent/70 px-7 py-3.5 font-semibold text-accent transition-colors hover:bg-accent/10">
+                Подобрать мой спектакль
+              </a>
+              <span className="mt-1.5 text-xs text-foreground/60">2 вопроса · 20 секунд</span>
+            </div>
           </div>
+          {showBadge && (
+            <a href="#krause" className="mt-7 inline-flex rounded-full bg-burgundy px-4 py-2 text-xs font-semibold text-burgundy-foreground sm:text-sm">
+              31 декабря · 18:00 · «Семейка Краузе» — последние показы
+            </a>
+          )}
+        </div>
+        <div className="order-1 mx-auto w-full max-w-[260px] sm:max-w-[340px] md:order-2 md:max-w-[440px]">
+          <SnowGlobe className="drop-shadow-[0_20px_50px_rgb(242_182_61_/_0.25)]" />
         </div>
       </div>
     </section>

@@ -74,16 +74,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Театр имени Пушкина" },
-      { name: "description", content: "Акция к лету - скидки до 50%" },
+      { title: "Праздники с хорошим сюжетом — Театр имени Пушкина" },
+      { name: "description", content: "Новый год и каникулы в Театре Пушкина: 31 декабря — 10 января" },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Театр имени Пушкина" },
-      { property: "og:description", content: "Акция к лету - скидки до 50%" },
+      { property: "og:description", content: "Новый год и каникулы в Театре Пушкина: 31 декабря — 10 января" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "Театр имени Пушкина" },
-      { name: "twitter:description", content: "Акция к лету - скидки до 50%" },
+      { name: "twitter:description", content: "Новый год и каникулы в Театре Пушкина: 31 декабря — 10 января" },
       { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/wwzApqee4KNTcJGvZJ9pMZ2rsFF3/social-images/social-1780065141265-logo.webp" },
       { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/wwzApqee4KNTcJGvZJ9pMZ2rsFF3/social-images/social-1780065141265-logo.webp" },
     ],
@@ -93,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap",
       },
     ],
   }),
@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="ru">
       <head>
         <HeadContent />
       </head>
