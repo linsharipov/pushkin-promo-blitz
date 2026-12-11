@@ -1,4 +1,6 @@
 # Tasks
 
 - [x] Replace Black Friday landing with the New Year holiday programme (8 blocks, quiz, schedule).
-- [ ] Photos for «Женитьба Фигаро» and «Письмо для Деда Мороза» → src/assets/posters/figaro.jpg, letter-ded-moroz.jpg (waits on user).
+- [x] Add the supplied snowman image for «Письмо для Деда Мороза».
+- [x] Adjust focal positions for «Мышеловка», «Слуга двух господ», «Влюблённый Шекспир» and shorten the first-screen description.
+- [ ] Photo for «Женитьба Фигаро» → src/assets/posters/figaro.jpg (waits on the previous site's address or project name).

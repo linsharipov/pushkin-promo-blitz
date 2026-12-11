@@ -27,6 +27,7 @@ export type ShowInfo = {
   invite: string;
   description: string;
   poster?: string;
+  posterPosition?: string;
 };
 
 export type Performance = { start: string; stage: Stage; title: string; href: string };
@@ -42,12 +43,12 @@ export const showInfo: ShowInfo[] = [
   withPoster({ title: KRAUSE, categories: ["comedy"], badge: "Последние показы", invite: "Успейте познакомиться — или встретиться ещё раз.", description: "Современная комедия с детективной линией: герои учатся встречать сюрпризы жизни с улыбкой." }, krause),
   withPoster({ title: "Аленький цветочек", categories: ["kids"], badge: "Сказка", invite: "Покажите детям сказку, которую любите сами.", description: "Сказка Аксакова про верность и милосердие — и про чудеса, на которые способна настоящая любовь." }, scarletFlower),
   withPoster({ title: "Три Ивана", categories: ["kids"], badge: "Музыкальная сказка", invite: "Отправляйтесь за приключениями всей семьёй.", description: "Яркая сказка с музыкой: героем не рождаются, им становятся." }, threeIvans),
-  withPoster({ title: "Влюблённый Шекспир", categories: ["love"], badge: "Единственный показ", invite: "Пригласите на свидание — в театр.", description: "Романтическая история: молодой гений находит вдохновение в любви." }, shakespeare),
+  withPoster({ title: "Влюблённый Шекспир", categories: ["love"], badge: "Единственный показ", invite: "Пригласите на свидание — в театр.", description: "Романтическая история: молодой гений находит вдохновение в любви.", posterPosition: "50% 20%" }, shakespeare),
   withPoster({ title: "Женитьба Фигаро", categories: ["love", "comedy"], badge: "Два вечера", invite: "Добавьте в каникулы красивой неразберихи.", description: "Лёгкая, изящная комедия, в которой ловкий Фигаро опять обыгрывает всех." }, pendingPoster("figaro")),
   withPoster({ title: "Красавец мужчина", categories: ["comedy"], badge: "Единственный показ", invite: "Внешность обманчива. Вечер обещает быть интересным.", description: "Комедия Островского о красоте, обмане и любви в новом прочтении." }, handsomeMan),
-  withPoster({ title: "Слуга двух господ", categories: ["comedy"], badge: "Единственный показ", invite: "Соберите друзей. Дальше начнётся представление.", description: "Балаган в духе скоморохов: батут, прыжки и остроумная импровизация." }, servant),
+  withPoster({ title: "Слуга двух господ", categories: ["comedy"], badge: "Единственный показ", invite: "Соберите друзей. Дальше начнётся представление.", description: "Балаган в духе скоморохов: батут, прыжки и остроумная импровизация.", posterPosition: "50% 0%" }, servant),
   withPoster({ title: "Тартюф", categories: ["comedy"], badge: "Последний вечер каникул", invite: "Проверьте, легко ли вас очаровать.", description: "Остроумная и злободневная комедия Мольера: обаятельный лицемер Тартюф искушает и героев, и зал." }, tartuffe),
-  withPoster({ title: "Мышеловка", categories: ["detective"], badge: "Единственный показ", invite: "Снег за окном. Подозреваемые — все.", description: "Самый известный детектив Агаты Кристи: сюжет с резкими поворотами и финал, который не угадать." }, mousetrap),
+  withPoster({ title: "Мышеловка", categories: ["detective"], badge: "Единственный показ", invite: "Снег за окном. Подозреваемые — все.", description: "Самый известный детектив Агаты Кристи: сюжет с резкими поворотами и финал, который не угадать.", posterPosition: "50% 5%" }, mousetrap),
   withPoster({ title: "Инспектор пришёл", categories: ["detective"], badge: "Единственный показ", invite: "Для вечера, который продолжится разговором.", description: "Стильный психологический детектив: маленькое зло оборачивается большой трагедией." }, inspector),
 ];
 

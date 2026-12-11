@@ -10,6 +10,7 @@ export function Poster({ info, className = "", priority = false }: { info: ShowI
           alt={`Спектакль «${info.title}» — Театр имени Пушкина`}
           loading={priority ? "eager" : "lazy"}
           className="absolute inset-0 h-full w-full object-cover object-center"
+          style={{ objectPosition: info.posterPosition ?? "50% 50%" }}
         />
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">

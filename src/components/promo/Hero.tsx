@@ -19,7 +19,7 @@ export function Hero() {
             Праздники с хорошим сюжетом
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-foreground/85 sm:text-lg md:mx-0">
-            Смеяться вместе. Пригласить на свидание. Увидеть сказку глазами ребёнка. Выберите спектакль, который станет вашей праздничной историей.
+            Выберите спектакль, который станет вашей праздничной историей.
           </p>
           <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-center md:justify-start">
             <a href="#schedule" className="inline-flex rounded-full bg-gold px-7 py-3.5 font-semibold text-primary-foreground shadow-glow transition-transform hover:-translate-y-0.5">
