@@ -1,3 +1,4 @@
+import { mapUrl } from "./venues";
 import { MapPin } from "lucide-react";
 
 export function Memories() {
@@ -34,7 +35,7 @@ export function Practical() {
               <h3 className="font-display text-2xl font-semibold">{v.name}</h3>
               <p className="mt-1 text-foreground/85">{v.address}</p>
               <p className="mt-2 text-sm text-foreground/65">{v.note}</p>
-              <a href={`https://yandex.ru/maps/?text=${encodeURIComponent(`Москва, ${v.address}`)}`} target="_blank" rel="noopener noreferrer"
+              <a href={mapUrl(v.address)} target="_blank" rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent underline-offset-4 hover:underline">
                 <MapPin className="h-4 w-4" /> Построить маршрут
               </a>

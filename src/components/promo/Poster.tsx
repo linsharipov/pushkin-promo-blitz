@@ -7,6 +7,8 @@ export function Poster({ info, className = "", priority = false }: { info: ShowI
       {info.poster ? (
         <img
           src={info.poster}
+          width={info.posterWidth}
+          height={info.posterHeight}
           alt={`Спектакль «${info.title}» — Театр имени Пушкина`}
           loading={priority ? "eager" : "lazy"}
           className="absolute inset-0 h-full w-full object-cover object-center"

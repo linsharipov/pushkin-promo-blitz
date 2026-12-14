@@ -13,13 +13,15 @@ function files(directory: string): string[] {
 
 describe("self-hosted image assets", () => {
   it.each([
-    ["posters/handsome-man.jpg", 512857],
-    ["posters/three-ivans-stage.png", 1271854],
-    ["posters/three-ivans.jpg", 132452],
-    ["posters/idiot.jpg", 311005],
-    ["posters/tomorrow-was-war.jpg", 410093],
-  ])("includes the original binary for %s", (path, size) => {
-    expect(statSync(`${src}/assets/${path}`).size).toBe(size);
+    "posters/krause.webp", "posters/scarlet-flower.webp", "posters/three-ivans-stage.webp",
+    "posters/mousetrap.webp", "posters/servant.webp", "posters/shakespeare.webp",
+    "posters/handsome-man.webp", "posters/inspector.webp", "posters/tartuffe.webp",
+    "posters/letter-ded-moroz.webp", "posters/figaro.webp", "snow-globe.webp", "logo.webp",
+  ])("includes a real WebP binary for %s", (path) => {
+    const image = readFileSync(`${src}/assets/${path}`);
+    expect(statSync(`${src}/assets/${path}`).size).toBeGreaterThan(0);
+    expect(image.toString("ascii", 0, 4)).toBe("RIFF");
+    expect(image.toString("ascii", 8, 12)).toBe("WEBP");
   });
 
   it("does not depend on Lovable asset pointers or asset-serving URLs", () => {

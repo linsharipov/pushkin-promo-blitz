@@ -28,7 +28,7 @@ export function Schedule() {
     <section id="schedule" className="border-t border-border bg-background">
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20">
         <h2 className="font-display text-4xl font-semibold leading-tight text-accent sm:text-5xl">Выберите свою праздничную историю</h2>
-        <p className="mt-3 max-w-2xl text-foreground/80">Сказка для семейного дня, комедия для встречи с друзьями или вечер, который хочется провести вдвоём.</p>
+        <p className="mt-3 max-w-2xl text-foreground/80">Сказка для всей семьи, комедия для встречи с друзьями или вечер, который хочется провести вдвоём.</p>
 
         <div className="sticky top-[60px] z-30 -mx-4 mt-8 flex gap-2 overflow-x-auto bg-background/90 px-4 py-3 backdrop-blur sm:mx-0 sm:flex-wrap sm:px-0">
           {FILTERS.map(([v, l]) => (
@@ -55,8 +55,8 @@ export function Schedule() {
                       <div className="flex flex-col p-5">
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                           <span className="font-display text-2xl font-semibold text-accent">{timeOf(p.start)}</span>
-                          <span className="text-foreground/65">{p.stage}</span>
-                          <span className="rounded-full bg-burgundy px-2.5 py-0.5 text-xs font-semibold text-burgundy-foreground">{info.badge}</span>
+                          <span className={p.stage === "Филиал" ? "rounded-full border border-accent px-2.5 py-1 font-semibold text-accent" : "text-foreground/65"}>{p.stage === "Филиал" ? "Филиал · Сытинский пер., 3, стр. 5" : p.stage}</span>
+                          <span className="rounded-full bg-burgundy px-2.5 py-0.5 text-xs font-semibold text-burgundy-foreground">{p.badge ?? info.badge}</span>
                         </div>
                         <h4 className="mt-2 font-display text-3xl font-semibold leading-tight">{p.title}</h4>
                         <p className="mt-1 text-accent/90">{info.invite}</p>

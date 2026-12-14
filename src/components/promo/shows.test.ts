@@ -8,6 +8,13 @@ const branch = (p: number) => `${B}?eventId=159067&performanceId=${p}&agentId=mu
 describe("holiday programme", () => {
   it("has 20 performances", () => expect(performances).toHaveLength(20));
 
+  it("labels only the January 2 Krause performance as the final show", () => {
+    const krause = performances.filter((p) => p.title === "Семейка Краузе");
+    expect(krause.find((p) => p.start === "2027-01-02T19:00:00+03:00")?.badge).toBe("Последний показ");
+    expect(krause.find((p) => p.start === "2026-12-31T18:00:00+03:00")?.badge).toBeUndefined();
+    expect(performances.filter((p) => p.badge === "Последний показ")).toHaveLength(1);
+  });
+
   it.each([
     ["2026-12-31T18:00", "Основная сцена", "Семейка Краузе", main(68690, 59617574)],
     ["2027-01-02T19:00", "Основная сцена", "Семейка Краузе", main(68690, 60719058)],
@@ -31,7 +38,7 @@ describe("holiday programme", () => {
     ["2027-01-10T19:00", "Основная сцена", "Тартюф", main(71607, 60837812)],
   ])("%s %s %s has its own ticket link", (start, stage, title, href) => {
     const p = performances.find((x) => x.start === `${start}:00+03:00` && x.title === title);
-    expect(p).toEqual({ start: `${start}:00+03:00`, stage, title, href });
+    expect(p).toEqual({ start: `${start}:00+03:00`, stage, title, href, ...(start === "2027-01-02T19:00" ? { badge: "Последний показ" } : {}) });
   });
 
   it("drops a performance once its Moscow start time passes", () => {

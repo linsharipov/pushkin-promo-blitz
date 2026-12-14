@@ -16,7 +16,7 @@ export function Krause() {
         <div>
           <span className="inline-flex rounded-full bg-burgundy px-3 py-1 text-xs font-semibold text-burgundy-foreground">Последние показы</span>
           <h2 className="mt-4 font-display text-4xl font-semibold leading-tight text-accent sm:text-5xl">Проводите год с «Семейкой Краузе»</h2>
-          <p className="mt-4 leading-relaxed text-foreground/85">Современная комедия с детективной линией — о том, как встречать сюрпризы жизни с улыбкой. Спектакль уходит из репертуара: на каникулах его играют в последний раз.</p>
+          <p className="mt-4 leading-relaxed text-foreground/85">Современная комедия с детективной линией — о том, как встречать сюрпризы жизни с улыбкой. Десять лет в репертуаре! На каникулах спектакль сыграют в последний раз.</p>
           {nye && (
             <div className="mt-6 rounded-2xl border border-accent/60 bg-burgundy p-5">
               <p className="font-display text-xl font-semibold text-accent">31 декабря · 18:00 — завершите год в театре и успейте к бою курантов.</p>
@@ -25,6 +25,7 @@ export function Krause() {
           )}
           {jan2 && (
             <div className="mt-4 rounded-2xl border border-border bg-card p-5">
+              <span className="mb-2 inline-flex rounded-full bg-burgundy px-3 py-1 text-xs font-semibold text-burgundy-foreground">Последний показ</span>
               <p className="font-display text-xl font-semibold">2 января · 19:00 — начните каникулы с комедии.</p>
               <a href={jan2.href} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex rounded-full border border-accent px-6 py-3 font-semibold text-accent hover:bg-accent/10">Билеты на 2 января</a>
             </div>

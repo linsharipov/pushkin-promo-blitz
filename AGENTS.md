@@ -4,4 +4,6 @@
 
 - Store uploaded images as real files under `src/assets` and import their Vite URLs directly; never create asset JSON pointers, because self-hosted deployments must serve images without Lovable infrastructure.
 - Show data lives in `src/components/promo/shows.ts` (show info + per-performance list); every section derives visibility from `upcoming(now)` so passed performances and empty blocks vanish without date-specific flags.
-- Missing photos (snow globe, Figaro, Letter) are picked up via `import.meta.glob` by filename, so adding the file to `src/assets` swaps the placeholder with no code change.
+- Active photos use explicit WebP imports and intrinsic dimensions in shared show data; replace the same-named file and update dimensions when its shape changes, preserving per-show crop positions. Keep WebP quality near 80 and maximum long sides of 1600 px (1200 px for the transparent snow globe) to reduce transfer size.
+- Performance-specific badges override show badges only where supplied, so the final Krause session can differ without changing other performances.
+- Reuse the map URL helper for branch ticket-area directions and practical venue cards so both lead to the same address.

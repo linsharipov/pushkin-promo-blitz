@@ -1,22 +1,17 @@
-import krause from "@/assets/posters/krause.jpg";
-import scarletFlower from "@/assets/posters/scarlet-flower.jpg";
-import threeIvans from "@/assets/posters/three-ivans-stage.png";
-import mousetrap from "@/assets/posters/mousetrap.jpg";
-import servant from "@/assets/posters/servant.jpg";
-import shakespeare from "@/assets/posters/shakespeare.jpg";
-import handsomeMan from "@/assets/posters/handsome-man.jpg";
-import inspector from "@/assets/posters/inspector.jpg";
-import tartuffe from "@/assets/posters/tartuffe.jpg";
+import krause from "@/assets/posters/krause.webp";
+import scarletFlower from "@/assets/posters/scarlet-flower.webp";
+import threeIvans from "@/assets/posters/three-ivans-stage.webp";
+import mousetrap from "@/assets/posters/mousetrap.webp";
+import servant from "@/assets/posters/servant.webp";
+import shakespeare from "@/assets/posters/shakespeare.webp";
+import handsomeMan from "@/assets/posters/handsome-man.webp";
+import inspector from "@/assets/posters/inspector.webp";
+import tartuffe from "@/assets/posters/tartuffe.webp";
 
-// Photos that do not exist yet: drop a file named figaro.jpg or letter-ded-moroz.jpg
-// (also .png/.webp) into src/assets/posters and the card picks it up automatically.
-const pending = import.meta.glob<string>("/src/assets/posters/{figaro,letter-ded-moroz}.{jpg,jpeg,png,webp}", {
-  eager: true,
-  import: "default",
-});
-const pendingPoster = (name: string) =>
-  Object.entries(pending).find(([path]) => path.includes(`/${name}.`))?.[1];
+import figaro from "@/assets/posters/figaro.webp";
+import letter from "@/assets/posters/letter-ded-moroz.webp";
 
+// Replace the matching .webp file to swap a show photo; crops remain per-show.
 export type Category = "kids" | "love" | "comedy" | "detective";
 export type Stage = "Основная сцена" | "Филиал";
 
@@ -28,25 +23,42 @@ export type ShowInfo = {
   description: string;
   poster?: string;
   posterPosition?: string;
+  posterWidth?: number;
+  posterHeight?: number;
 };
 
-export type Performance = { start: string; stage: Stage; title: string; href: string };
+export type Performance = { start: string; stage: Stage; title: string; href: string; badge?: string };
 
-const withPoster = (info: Omit<ShowInfo, "poster">, poster: string | undefined): ShowInfo =>
-  poster ? { ...info, poster } : info;
+const posterSizes: Record<string, readonly [number, number]> = {
+  [krause]: [892, 1390],
+  [scarletFlower]: [1054, 1600],
+  [threeIvans]: [678, 974],
+  [mousetrap]: [598, 1042],
+  [servant]: [816, 1274],
+  [shakespeare]: [708, 1356],
+  [handsomeMan]: [1600, 1062],
+  [inspector]: [812, 1096],
+  [tartuffe]: [978, 1318],
+  [letter]: [1600, 1222],
+  [figaro]: [1600, 1067],
+};
+const withPoster = (info: Omit<ShowInfo, "poster">, poster: string): ShowInfo => {
+  const size = posterSizes[poster];
+  return { ...info, poster, ...(size ? { posterWidth: size[0], posterHeight: size[1] } : {}) };
+};
 
 export const LETTER = "Письмо для Деда Мороза";
 export const KRAUSE = "Семейка Краузе";
 
 export const showInfo: ShowInfo[] = [
-  withPoster({ title: LETTER, categories: ["kids"], badge: "Новогодняя сказка · Филиал", invite: "Подарите детям встречу с новогодней сказкой.", description: "Музыкальная новогодняя сказка для самых юных зрителей и их родителей." }, pendingPoster("letter-ded-moroz")),
-  withPoster({ title: KRAUSE, categories: ["comedy"], badge: "Последние показы", invite: "Успейте познакомиться — или встретиться ещё раз.", description: "Современная комедия с детективной линией: герои учатся встречать сюрпризы жизни с улыбкой." }, krause),
+  withPoster({ title: LETTER, categories: ["kids"], badge: "Новогодняя сказка · Филиал", invite: "Подарите детям новогоднее приключение.", description: "Музыкальная сказка для самых юных зрителей и их родителей." }, letter),
+  withPoster({ title: KRAUSE, categories: ["comedy"], badge: "Последние показы", invite: "Успейте познакомиться или встретиться ещё раз.", description: "Современная комедия с детективной линией: герои учатся встречать сюрпризы жизни с улыбкой." }, krause),
   withPoster({ title: "Аленький цветочек", categories: ["kids"], badge: "Сказка", invite: "Покажите детям сказку, которую любите сами.", description: "Сказка Аксакова про верность и милосердие — и про чудеса, на которые способна настоящая любовь." }, scarletFlower),
-  withPoster({ title: "Три Ивана", categories: ["kids"], badge: "Музыкальная сказка", invite: "Отправляйтесь за приключениями всей семьёй.", description: "Яркая сказка с музыкой: героем не рождаются, им становятся." }, threeIvans),
-  withPoster({ title: "Влюблённый Шекспир", categories: ["love"], badge: "Единственный показ", invite: "Пригласите на свидание — в театр.", description: "Романтическая история: молодой гений находит вдохновение в любви.", posterPosition: "50% 20%" }, shakespeare),
-  withPoster({ title: "Женитьба Фигаро", categories: ["love", "comedy"], badge: "Два вечера", invite: "Добавьте в каникулы красивой неразберихи.", description: "Лёгкая, изящная комедия, в которой ловкий Фигаро опять обыгрывает всех." }, pendingPoster("figaro")),
+  withPoster({ title: "Три Ивана", categories: ["kids"], badge: "Музыкальная сказка", invite: "Отправляйтесь за приключениями всей семьёй.", description: "Яркая музыкальная сказка о том, что героями не рождаются, а становятся." }, threeIvans),
+  withPoster({ title: "Влюблённый Шекспир", categories: ["love"], badge: "Единственный показ", invite: "Пригласите на свидание — в театр.", description: "Романтическая история: молодой гений находит вдохновение благодаря любви.", posterPosition: "50% 20%" }, shakespeare),
+  withPoster({ title: "Женитьба Фигаро", categories: ["love", "comedy"], badge: "Два вечера", invite: "Добавьте в каникулы красивой неразберихи.", description: "Лёгкая, изящная комедия, в которой ловкий Фигаро опять обыгрывает всех." }, figaro),
   withPoster({ title: "Красавец мужчина", categories: ["comedy"], badge: "Единственный показ", invite: "Внешность обманчива. Вечер обещает быть интересным.", description: "Комедия Островского о красоте, обмане и любви в новом прочтении." }, handsomeMan),
-  withPoster({ title: "Слуга двух господ", categories: ["comedy"], badge: "Единственный показ", invite: "Соберите друзей. Дальше начнётся представление.", description: "Балаган в духе скоморохов: батут, прыжки и остроумная импровизация.", posterPosition: "50% 0%" }, servant),
+  withPoster({ title: "Слуга двух господ", categories: ["comedy"], badge: "Единственный показ", invite: "Соберите друзей. Дальше начнётся представление.", description: "Комедия дель-арте с прыжками на батуте и остроумной импровизацией.", posterPosition: "50% 0%" }, servant),
   withPoster({ title: "Тартюф", categories: ["comedy"], badge: "Последний вечер каникул", invite: "Проверьте, легко ли вас очаровать.", description: "Остроумная и злободневная комедия Мольера: обаятельный лицемер Тартюф искушает и героев, и зал." }, tartuffe),
   withPoster({ title: "Мышеловка", categories: ["detective"], badge: "Единственный показ", invite: "Снег за окном. Подозреваемые — все.", description: "Самый известный детектив Агаты Кристи: сюжет с резкими поворотами и финал, который не угадать.", posterPosition: "50% 5%" }, mousetrap),
   withPoster({ title: "Инспектор пришёл", categories: ["detective"], badge: "Единственный показ", invite: "Для вечера, который продолжится разговором.", description: "Стильный психологический детектив: маленькое зло оборачивается большой трагедией." }, inspector),
@@ -62,7 +74,7 @@ const F: Stage = "Филиал";
 
 export const performances: Performance[] = [
   { start: "2026-12-31T18:00:00+03:00", stage: M, title: KRAUSE, href: main(68690, 59617574) },
-  { start: "2027-01-02T19:00:00+03:00", stage: M, title: KRAUSE, href: main(68690, 60719058) },
+  { start: "2027-01-02T19:00:00+03:00", stage: M, title: KRAUSE, href: main(68690, 60719058), badge: "Последний показ" },
   { start: "2027-01-03T12:00:00+03:00", stage: M, title: "Аленький цветочек", href: main(90922, 60719040) },
   { start: "2027-01-03T19:00:00+03:00", stage: M, title: "Мышеловка", href: main(68652, 60823571) },
   { start: "2027-01-04T12:00:00+03:00", stage: M, title: "Три Ивана", href: main(71670, 60719049) },
