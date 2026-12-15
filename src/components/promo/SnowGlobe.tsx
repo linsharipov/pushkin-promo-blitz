@@ -2,7 +2,7 @@ import photo from "@/assets/snow-globe.webp";
 
 export function SnowGlobe({ className = "" }: { className?: string }) {
   if (photo) {
-    return <img src={photo} alt="Снежный шар с Театром Пушкина" className={`h-auto w-full object-contain ${className}`} width={963} height={1200} fetchPriority="high" />;
+    return <img src={photo} alt="Снежный шар с Театром Пушкина" className={`h-auto w-full object-contain ${className}`} width={960} height={1200} fetchPriority="high" />;
   }
   return (
     <svg viewBox="0 0 400 460" role="img" aria-label="Снежный шар с Театром Пушкина" className={`h-auto w-full ${className}`}>

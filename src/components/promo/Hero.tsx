@@ -1,4 +1,3 @@
-import { MapPin } from "lucide-react";
 import { SnowGlobe } from "./SnowGlobe";
 import { KRAUSE, upcomingOf } from "./shows";
 import { useNow } from "./useNow";
@@ -41,11 +40,6 @@ export function Hero() {
         </div>
         <div className="order-1 mx-auto w-full max-w-[260px] sm:max-w-[340px] md:order-2 md:max-w-[440px]">
           <SnowGlobe className="drop-shadow-[0_20px_50px_rgb(242_182_61_/_0.25)]" />
-          <div className="mt-3 text-center">
-            <a href="#visit" className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent sm:text-sm">
-              <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />Тверской бульвар, 23
-            </a>
-          </div>
         </div>
       </div>
     </section>
