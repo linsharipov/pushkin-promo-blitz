@@ -30,11 +30,11 @@ export type ShowInfo = {
 export type Performance = { start: string; stage: Stage; title: string; href: string; badge?: string };
 
 const posterSizes: Record<string, readonly [number, number]> = {
-  [krause]: [892, 1390],
-  [scarletFlower]: [1054, 1600],
+  [krause]: [807, 743],
+  [scarletFlower]: [794, 791],
   [threeIvans]: [678, 974],
-  [mousetrap]: [598, 1042],
-  [servant]: [816, 1274],
+  [mousetrap]: [455, 451],
+  [servant]: [841, 777],
   [shakespeare]: [708, 1356],
   [handsomeMan]: [1600, 1062],
   [inspector]: [812, 1096],
