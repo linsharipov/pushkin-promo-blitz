@@ -16,7 +16,7 @@ describe("self-hosted image assets", () => {
     "posters/krause.webp", "posters/scarlet-flower.webp", "posters/three-ivans-stage.webp",
     "posters/mousetrap.webp", "posters/servant.webp", "posters/shakespeare.webp",
     "posters/handsome-man.webp", "posters/inspector.webp", "posters/tartuffe.webp",
-    "posters/letter-ded-moroz.webp", "posters/figaro.webp", "snow-globe.webp", "logo.webp",
+    "posters/letter-ded-moroz.webp", "posters/figaro.webp", "snow-globe-theatre-dec15.webp", "logo.webp",
   ])("includes a real WebP binary for %s", (path) => {
     const image = readFileSync(`${src}/assets/${path}`);
     expect(statSync(`${src}/assets/${path}`).size).toBeGreaterThan(0);

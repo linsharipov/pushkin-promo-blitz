@@ -1,4 +1,4 @@
-import photo from "@/assets/snow-globe.webp";
+import photo from "@/assets/snow-globe-theatre-dec15.webp";
 
 export function SnowGlobe({ className = "" }: { className?: string }) {
   if (photo) {
