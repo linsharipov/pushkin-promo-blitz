@@ -37,7 +37,7 @@ const posterSizes: Record<string, readonly [number, number]> = {
   [servant]: [841, 777],
   [shakespeare]: [708, 1356],
   [handsomeMan]: [1600, 1062],
-  [inspector]: [812, 1096],
+  [inspector]: [1600, 1401],
   [tartuffe]: [978, 1318],
   [letter]: [1600, 1222],
   [figaro]: [1600, 1067],
