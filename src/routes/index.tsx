@@ -9,7 +9,7 @@ import { Memories, Practical, FinalCta, MobileBar } from "@/components/promo/Clo
 import { Footer } from "@/components/promo/Footer";
 
 const TITLE = "Праздники с хорошим сюжетом — Новый год и каникулы в Театре Пушкина";
-const DESCRIPTION = "31 декабря — 10 января в Театре Пушкина: комедии, детективы и сказки для всей семьи. Расписание, билеты и тест «Какой спектакль — ваш?».";
+const DESCRIPTION = "31 декабря — 10 января в Театре Пушкина: комедии, детективы и сказки для всей семьи. Расписание, билеты и тест «Какой спектакль подойдёт именно вам?».";
 
 export const Route = createFileRoute("/")({
   head: () => ({

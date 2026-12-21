@@ -25,10 +25,10 @@ export function Quiz() {
   return (
     <section id="quiz" className="border-t border-border bg-background">
       <div ref={ref} className="mx-auto max-w-4xl px-4 py-16 sm:px-6 sm:py-20">
-        <h2 className="text-center font-display text-4xl font-semibold text-accent sm:text-5xl">Какой спектакль — ваш?</h2>
+        <h2 className="text-center font-display text-4xl font-semibold text-accent sm:text-5xl">Какой спектакль подойдёт именно вам?</h2>
         {step.s === "intro" && (
           <div className="mt-4 text-center">
-            <p className="text-foreground/80">Ответьте на два вопроса — и сразу увидите свои спектакли.</p>
+            <p className="text-foreground/80">Чтобы увидеть подборку, ответьте на два вопроса.</p>
             <button type="button" onClick={() => setStep({ s: "q1" })} className="mt-6 rounded-full bg-gold px-8 py-3.5 font-semibold text-primary-foreground shadow-glow">
               Начать
             </button>

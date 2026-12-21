@@ -19,7 +19,7 @@ export function Hero() {
             Праздники с хорошим сюжетом
           </h1>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-foreground/85 sm:text-lg md:mx-0">
-            Выберите спектакль, который станет вашей праздничной историей.
+            Выберите спектакль, который порадует вас и ваших близких.
           </p>
           <div className="mt-7 flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-center md:justify-start">
             <a href="#schedule" className="inline-flex rounded-full bg-gold px-7 py-3.5 font-semibold text-primary-foreground shadow-glow transition-transform hover:-translate-y-0.5">
@@ -27,7 +27,7 @@ export function Hero() {
             </a>
             <div className="flex flex-col items-center">
               <a href="#quiz" onClick={startQuiz} className="inline-flex rounded-full border border-accent/70 px-7 py-3.5 font-semibold text-accent transition-colors hover:bg-accent/10">
-                Подобрать мой спектакль
+                Подобрать спектакль
               </a>
               <span className="mt-1.5 text-xs text-foreground/60">2 вопроса · 20 секунд</span>
             </div>

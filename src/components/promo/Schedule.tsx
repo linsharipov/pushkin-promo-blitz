@@ -27,8 +27,8 @@ export function Schedule() {
   return (
     <section id="schedule" className="border-t border-border bg-background">
       <div className="mx-auto max-w-5xl px-4 py-16 sm:px-6 sm:py-20">
-        <h2 className="font-display text-4xl font-semibold leading-tight text-accent sm:text-5xl">Выберите свою праздничную историю</h2>
-        <p className="mt-3 max-w-2xl text-foreground/80">Сказка для всей семьи, комедия для встречи с друзьями или вечер, который хочется провести вдвоём.</p>
+        <h2 className="font-display text-4xl font-semibold leading-tight text-accent sm:text-5xl">Выберите свой спектакль</h2>
+        <p className="mt-3 max-w-2xl text-foreground/80">Сказка для всей семьи, комедия для встречи с друзьями или романтическая история, которую хочется посмотреть вдвоём.</p>
 
         <div className="sticky top-[60px] z-30 -mx-4 mt-8 flex gap-2 overflow-x-auto bg-background/90 px-4 py-3 backdrop-blur sm:mx-0 sm:flex-wrap sm:px-0">
           {FILTERS.map(([v, l]) => (

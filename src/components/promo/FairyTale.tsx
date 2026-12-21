@@ -17,7 +17,7 @@ export function FairyTale() {
         <div>
           <span className="inline-flex rounded-full bg-burgundy px-3 py-1 text-xs font-semibold text-burgundy-foreground">Новогодняя музыкальная сказка · Филиал</span>
           <div className="mt-3"><span className="inline-flex items-center gap-2 rounded-full border border-accent px-3 py-2 text-sm font-semibold text-accent"><MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />Филиал театра · Сытинский переулок, 3, стр. 5</span></div>
-          <h2 className="mt-4 font-display text-4xl font-semibold leading-tight text-accent sm:text-5xl">Большое приключение одного маленького письма</h2>
+          <h2 className="mt-4 font-display text-4xl font-semibold leading-tight text-accent sm:text-5xl">Большое приключение маленького снеговика</h2>
           <p className="mt-3 font-display text-2xl">«Письмо для Деда Мороза»</p>
           <p className="mt-4 leading-relaxed text-foreground/85">Маша, Петя, Катя и Саша ждут Новый год, но ёлки у них нет. Дети пишут Деду Морозу и просят Снеговика отнести послание в сказочный лес. Сможет ли он преодолеть все трудности на своём пути?..</p>
           <p className="mt-3 leading-relaxed text-foreground/85">Сказка в камерном пространстве Филиала: до сцены несколько шагов, а в зале меньше ста зрителей.</p>
