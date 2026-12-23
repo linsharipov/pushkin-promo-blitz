@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/promo/Header";
+import { VpnNotice } from "@/components/promo/VpnNotice";
 import { Hero } from "@/components/promo/Hero";
 import { Quiz } from "@/components/promo/Quiz";
 import { FairyTale } from "@/components/promo/FairyTale";
@@ -33,6 +34,7 @@ function HolidayLanding() {
   return (
     <div className="min-h-screen bg-background pb-20 text-foreground md:pb-0">
       <Header />
+      <VpnNotice />
       <main>
         <Hero />
         <Quiz />
